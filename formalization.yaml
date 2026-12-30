@@ -109,3 +109,12 @@ status:
     - declaration: EDS.Verified.exact_on_domain
       file: Solution.lean
       comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: ["GPT-6"]
+      tool_setup: "Metadata maintenance and CI verification with GitHub Actions."
+review:
+  status: self-assessed
