@@ -7,6 +7,8 @@
     "EDS.Verified.divisor_test",
     "EDS.Verified.odd_growth",
     "EDS.Verified.prime_indices",
+    "EDS.Verified.two_powers",
+    "EDS.Verified.twice_prime_classes",
     "EDS.Verified.three_powers",
     "EDS.Verified.three_times_prime",
     "EDS.Verified.index_eight",

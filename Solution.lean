@@ -28,6 +28,14 @@ theorem prime_indices (t : ℤ) (ht : 4 ≤ t) (n : ℕ) (hn : 5 ≤ n) (hp : n.
     Has t n :=
   at_prime t ht n hn hp
 
+theorem two_powers (t : ℤ) (ht : 4 ≤ t) (k : ℕ) (hk : 4 ≤ k) :
+    Has t (2^k) :=
+  powers_two t ht k hk
+
+theorem twice_prime_classes (t : ℤ) (ht : 4 ≤ t) (p : ℕ) (hp : p.Prime) (h : 11 ≤ p)
+    (hr : p % 5 = 2 ∨ p % 5 = 3) : Has t (2*p) :=
+  twice_prime t ht p hp h hr
+
 theorem three_powers (t : ℤ) (ht : 4 ≤ t) (k : ℕ) (hk : 2 ≤ k) :
     Has t (3^k) :=
   powers_three t ht k hk
@@ -46,7 +54,9 @@ theorem sufficient (t : ℤ) (ht : 4 ≤ t) (n : ℕ)
   exceptions t ht n h
 
 theorem exact_on_domain (t : ℤ) (ht : 4 ≤ t) (n : ℕ) (hn : 1 ≤ n)
-    (domain : n ≤ 44 ∨ n.Prime ∨ (∃ k : ℕ, n = 3^k) ∨ ∃ p : ℕ, p.Prime ∧ n = 3*p) :
+    (domain : n ≤ 64 ∨ n.Prime ∨ (∃ k : ℕ, n = 2^k) ∨ (∃ k : ℕ, n = 3^k) ∨
+      (∃ p : ℕ, p.Prime ∧ n = 3*p) ∨
+      ∃ p : ℕ, p.Prime ∧ (p % 5 = 2 ∨ p % 5 = 3) ∧ n = 2*p) :
     ¬ Has t n ↔ n = 1 ∨ n = 2 ∨ n = 3 ∨
       (n = 8 ∧ ∃ e : ℕ, 5 ≤ e ∧ Odd e ∧ 3*t = (2 : ℤ)^e + 1) :=
   classification t ht n hn domain

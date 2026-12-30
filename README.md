@@ -15,8 +15,10 @@ equivalence below on the union of the following sets of positive indices.
 
 | Indices | Proof |
 | --- | --- |
-| 1 through 44 | Initial values, index eight, prime indices and polynomial certificates |
+| 1 through 64 | Initial values, index eight, prime indices and polynomial certificates |
 | Every prime | Strict growth at odd indices and first occurrence |
+| Every power of two | Doubling, specializations and index eight |
+| Twice a prime congruent to 2 or 3 modulo 5 | Doubling and two residue tests |
 | Every power of three | A tripling identity and growth |
 | Three times any prime | Small-index certificates and the tripling identity |
 
@@ -28,7 +30,7 @@ On this domain, a term lacks a primitive prime divisor exactly when
 The equation expresses exact division by three. The sufficient direction
 holds for **all** positive indices. The converse outside the displayed
 union is **UNVERIFIED**. This includes the remaining composite indices
-from 45 to 4096 and the general analytic exclusion above 4096.
+from 65 to 4096 and the general analytic exclusion above 4096.
 The full L5 classification and the general upstream problems remain
 outside the claims of this repository.
 
@@ -50,8 +52,13 @@ outside the claims of this repository.
   for the arguments used here.
 * `Eight.lean` proves that the eighth term has a new prime exactly when
   $3t-1$ has an odd prime divisor, and derives the exponent conditions.
-* `Table.lean` checks the polynomials in $t-4$ by the even and odd
-  recurrences. `Certificates.lean` supplies a factor for each required
+* `DoubleCoprime.lean` bounds the contribution of shared primes to the
+  doubling quotient. `Specialize.lean` derives periodic tables at zero and
+  one. At $t=4$, `FourMod.lean` uses two alternating windows of seven
+  terms modulo nine. `Twos.lean` and `Twice.lean` combine the bounds
+  with these congruences. This also covers $4096=2^{12}$.
+* `Table.lean` and `MoreTerms.lean` check the polynomials in $t-4$ by the even and odd
+  recurrences. `Certificates.lean` and `MoreFactors.lean` supply a factor for each required
   composite term except the eighth. Bézout identities confine shared
   primes to the divisors of a small positive integer $D$. Residue checks
   exclude roots modulo the squares of those primes. Nonnegative shifted
@@ -87,7 +94,7 @@ lake comparator | tee comparator.log
 python3 scripts/verify.py comparator comparator.log
 ```
 
-`Challenge.lean` and `Solution.lean` give ten statements over the same
+`Challenge.lean` and `Solution.lean` give twelve statements over the same
 checked proof development. The comparator checks exports and proof
 dependencies. Only `propext`, `Quot.sound` and `Classical.choice` are
 permitted. The workflow also replays each local module with leanchecker.

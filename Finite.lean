@@ -1,5 +1,8 @@
 module
 public import Certificates
+public import MoreFactors
+public import Twos
+public import Twice
 public import Eight
 public import Nonzero
 public import Powers
@@ -27,7 +30,7 @@ theorem exceptions (t : ℤ) (ht : 4 ≤ t) (n : ℕ)
   · exact (eight t ht).mpr h
 
 theorem regular_small (t : ℤ) (ht : 4 ≤ t) (n : ℕ) (lo : 4 ≤ n)
-    (hi : n ≤ 44) (h8 : n ≠ 8) : Has t n := by
+    (hi : n ≤ 64) (h8 : n ≠ 8) : Has t n := by
   interval_cases n
   · exact Cert.at4 t ht
   · exact at_prime t ht 5 (by decide) (by decide)
@@ -70,9 +73,31 @@ theorem regular_small (t : ℤ) (ht : 4 ≤ t) (n : ℕ) (lo : 4 ≤ n)
   · exact Cert.at42 t ht
   · exact at_prime t ht 43 (by decide) (by decide)
   · exact Cert.at44 t ht
+  · exact Cert.at45 t ht
+  · exact twice_prime t ht 23 (by decide) (by decide) (by decide)
+  · exact at_prime t ht 47 (by decide) (by decide)
+  · exact Cert.at48 t ht
+  · exact Cert.at49 t ht
+  · exact Cert.at50 t ht
+  · exact triple_prime t ht 17 (by decide) (by decide)
+  · exact Cert.at52 t ht
+  · exact at_prime t ht 53 (by decide) (by decide)
+  · exact Cert.at54 t ht
+  · exact Cert.at55 t ht
+  · exact Cert.at56 t ht
+  · exact triple_prime t ht 19 (by decide) (by decide)
+  · exact Cert.at58 t ht
+  · exact at_prime t ht 59 (by decide) (by decide)
+  · exact Cert.at60 t ht
+  · exact at_prime t ht 61 (by decide) (by decide)
+  · exact Cert.at62 t ht
+  · exact Cert.at63 t ht
+  · exact powers_two t ht 6 (by decide)
 
 theorem classification (t : ℤ) (ht : 4 ≤ t) (n : ℕ) (hn : 1 ≤ n)
-    (domain : n ≤ 44 ∨ n.Prime ∨ (∃ k : ℕ, n = 3^k) ∨ ∃ p : ℕ, p.Prime ∧ n = 3*p) :
+    (domain : n ≤ 64 ∨ n.Prime ∨ (∃ k : ℕ, n = 2^k) ∨ (∃ k : ℕ, n = 3^k) ∨
+      (∃ p : ℕ, p.Prime ∧ n = 3*p) ∨
+      ∃ p : ℕ, p.Prime ∧ (p % 5 = 2 ∨ p % 5 = 3) ∧ n = 2*p) :
     ¬ Has t n ↔ n = 1 ∨ n = 2 ∨ n = 3 ∨ (n = 8 ∧ Exceptional t) := by
   refine ⟨?_, exceptions t ht n⟩
   intro h
@@ -83,14 +108,18 @@ theorem classification (t : ℤ) (ht : 4 ≤ t) (n : ℕ) (hn : 1 ≤ n)
     exact Or.inr (Or.inr (Or.inr ⟨rfl, (eight t ht).mp h⟩))
   exfalso
   apply h
-  by_cases hfin : n ≤ 44
+  by_cases hfin : n ≤ 64
   · exact regular_small t ht n (by omega) hfin h8
-  rcases domain with hd | hp | ⟨k,rfl⟩ | ⟨p,hp,rfl⟩
+  rcases domain with hd | hp | ⟨k,rfl⟩ | ⟨k,rfl⟩ | ⟨p,hp,rfl⟩ | ⟨p,hp,hr,rfl⟩
   · contradiction
   · exact at_prime t ht n (by omega) hp
+  · apply powers_two t ht
+    by_contra! hlt
+    interval_cases k <;> norm_num at hfin
   · apply powers_three t ht
     by_contra! hlt
     interval_cases k <;> norm_num at hfin
   · exact triple_prime t ht p hp (by omega)
+  · exact twice_prime t ht p hp (by omega) hr
 
 end EDS

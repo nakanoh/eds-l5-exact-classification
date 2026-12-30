@@ -8,7 +8,8 @@ project:
   license: Apache-2.0
   description: >
     SELF-CONTAINED / EXPLICIT. Partial classification for every integer t at least four.
-    Positive indices through 44, prime indices, powers of three and three times a prime.
+    Positive indices through 64, prime indices, powers of two and three, three times a prime,
+    and twice a prime in either non-square residue class modulo five.
 repository:
   role: substantive-development
   url: https://github.com/nakanoh/eds-l5-exact-classification
@@ -58,6 +59,8 @@ formalization:
     - EDS.Verified.divisor_test
     - EDS.Verified.odd_growth
     - EDS.Verified.prime_indices
+    - EDS.Verified.two_powers
+    - EDS.Verified.twice_prime_classes
     - EDS.Verified.three_powers
     - EDS.Verified.three_times_prime
     - EDS.Verified.index_eight
@@ -83,6 +86,12 @@ status:
       file: Solution.lean
       comparator_config: comparator.json
     - declaration: EDS.Verified.prime_indices
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: EDS.Verified.two_powers
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: EDS.Verified.twice_prime_classes
       file: Solution.lean
       comparator_config: comparator.json
     - declaration: EDS.Verified.three_powers

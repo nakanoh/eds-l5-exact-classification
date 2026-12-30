@@ -54,3 +54,27 @@ name = "Powers"
 
 [[lean_lib]]
 name = "Certificates"
+
+[[lean_lib]]
+name = "DoubleModel"
+
+[[lean_lib]]
+name = "DoubleCoprime"
+
+[[lean_lib]]
+name = "Specialize"
+
+[[lean_lib]]
+name = "FourMod"
+
+[[lean_lib]]
+name = "Twos"
+
+[[lean_lib]]
+name = "Twice"
+
+[[lean_lib]]
+name = "MoreTerms"
+
+[[lean_lib]]
+name = "MoreFactors"
