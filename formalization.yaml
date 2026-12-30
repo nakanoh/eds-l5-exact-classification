@@ -42,7 +42,8 @@ sources:
     sha256: a0c9f2ca92a2109c6bbbc16917c9afbac1c82846abbec242eda8c329ccd1b446
     path: proof.md
     proof_sha256: 394d105043af93b99a98198646a6a75945018c23399cb46aea327612d71d490e
-    relationship: partial formalization of Section 1
+    relationship: formalizes
+    note: partial formalization of Section 1
 formalization:
   language: Lean 4
   toolchain: leanprover/lean4:v4.36.0
