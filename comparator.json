@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "EDS.Verified.pointed_curve",
+    "EDS.Verified.nonsingular_sequence",
+    "EDS.Verified.divisor_test",
+    "EDS.Verified.odd_growth",
+    "EDS.Verified.prime_indices",
+    "EDS.Verified.three_powers",
+    "EDS.Verified.three_times_prime",
+    "EDS.Verified.index_eight",
+    "EDS.Verified.sufficient",
+    "EDS.Verified.exact_on_domain"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,102 @@
+version: "v0.4"
+project:
+  name: eds-l5-exact-classification
+  title: Primitive divisors in a one-parameter family of elliptic divisibility sequences
+  authors: ["Hirofumi Nakano"]
+  responsible_maintainers: ["Hirofumi Nakano"]
+  repository: https://github.com/nakanoh/eds-l5-exact-classification
+  license: Apache-2.0
+  description: >
+    SELF-CONTAINED / EXPLICIT. Partial classification for every integer t at least four.
+    Positive indices through 44, prime indices, powers of three and three times a prime.
+repository:
+  role: substantive-development
+  url: https://github.com/nakanoh/eds-l5-exact-classification
+  branch: main
+sources:
+  - title: Elliptic divisibility sequences
+    repository: https://github.com/google-deepmind/formal-conjectures
+    commit: d3dbc6f0a6e87ee69238d653b045db30ca5a6c63
+    path: FormalConjectures/Wikipedia/EllipticDivisibilitySequence.lean
+    blob: 45cb0a6ca70585307ea50ec381af861fa661fc5e
+    sha256: 80b668192dd3f11c8ff5a119a4c405119acc20a4ba21d97f1b2cb2cedf83fdec
+    url: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Wikipedia/EllipticDivisibilitySequence.lean
+    declaration: EllipticDivisibilitySequence.IsNonsingularEDS
+    type: other
+    location: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Wikipedia/EllipticDivisibilitySequence.lean
+    relationship: background
+  - title: Primitive prime divisors
+    repository: https://github.com/google-deepmind/formal-conjectures
+    commit: d3dbc6f0a6e87ee69238d653b045db30ca5a6c63
+    path: FormalConjecturesForMathlib/NumberTheory/PrimitivePrimeDivisor.lean
+    blob: 331120ee87f1fe6a6da8543c30aaab0ca22559ef
+    sha256: 5003b8bf20180ee4091da55f1254686a3740a802505cb757415d7ede5f3939c8
+    url: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjecturesForMathlib/NumberTheory/PrimitivePrimeDivisor.lean
+    declaration: HasPrimitivePrimeDivisor
+    type: other
+    location: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjecturesForMathlib/NumberTheory/PrimitivePrimeDivisor.lean
+    relationship: background
+  - title: L5-Breakthrough-05
+    archive: FC-scout-l5-eds-exact-20261230.zip
+    sha256: a0c9f2ca92a2109c6bbbc16917c9afbac1c82846abbec242eda8c329ccd1b446
+    path: proof.md
+    proof_sha256: 394d105043af93b99a98198646a6a75945018c23399cb46aea327612d71d490e
+    relationship: partial formalization of Section 1
+formalization:
+  language: Lean 4
+  toolchain: leanprover/lean4:v4.36.0
+  mathlib: v4.36.0
+  challenge: Challenge.lean
+  solution: Solution.lean
+  comparator: comparator.json
+  explicit_constants: true
+  permitted_axioms: [propext, Quot.sound, Classical.choice]
+  proves_upstream_conjecture: false
+  unconditional_results:
+    - EDS.Verified.pointed_curve
+    - EDS.Verified.nonsingular_sequence
+    - EDS.Verified.divisor_test
+    - EDS.Verified.odd_growth
+    - EDS.Verified.prime_indices
+    - EDS.Verified.three_powers
+    - EDS.Verified.three_times_prime
+    - EDS.Verified.index_eight
+    - EDS.Verified.sufficient
+    - EDS.Verified.exact_on_domain
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11G05", "11B39"]
+status:
+  scope: SELF-CONTAINED / EXPLICIT. Restricted index set only.
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: EDS.Verified.pointed_curve
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: EDS.Verified.nonsingular_sequence
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: EDS.Verified.divisor_test
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: EDS.Verified.odd_growth
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: EDS.Verified.prime_indices
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: EDS.Verified.three_powers
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: EDS.Verified.three_times_prime
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: EDS.Verified.index_eight
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: EDS.Verified.sufficient
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: EDS.Verified.exact_on_domain
+      file: Solution.lean
+      comparator_config: comparator.json

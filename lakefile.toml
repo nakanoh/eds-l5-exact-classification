@@ -1,0 +1,56 @@
+name = "edsexact"
+version = "1.0.0"
+defaultTargets = ["Challenge", "Solution", "Audit"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Model"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Audit"
+
+[[lean_lib]]
+name = "Rank"
+
+[[lean_lib]]
+name = "Eight"
+
+[[lean_lib]]
+name = "Curve"
+
+[[lean_lib]]
+name = "Finite"
+
+[[lean_lib]]
+name = "OddBound"
+
+[[lean_lib]]
+name = "OddGrowth"
+
+[[lean_lib]]
+name = "Nonzero"
+
+[[lean_lib]]
+name = "Sieve"
+
+[[lean_lib]]
+name = "Poly"
+
+[[lean_lib]]
+name = "Table"
+
+[[lean_lib]]
+name = "Powers"
+
+[[lean_lib]]
+name = "Certificates"
